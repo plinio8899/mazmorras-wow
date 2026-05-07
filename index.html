@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeon Royale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">Dungeon Royale</h1>
+                <p class="game-subtitle">Battle of the Dark Dungeons</p>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" id="btn-play">PLAY</button>
+                    <button class="btn btn-secondary" id="btn-equipment">EQUIPMENT</button>
+                    <button class="btn btn-secondary" id="btn-stats">STATS</button>
+                </div>
+                <p class="credits">A WoW-inspired Battle Royale</p>
+            </div>
+        </div>
+
+        <!-- Lobby -->
+        <div id="lobby" class="screen">
+            <div class="lobby-content">
+                <h2>Ready for Battle</h2>
+                <div class="character-preview">
+                    <div id="lobby-character"></div>
+                </div>
+                <div class="stats-display">
+                    <div class="stat-row">
+                        <span class="stat-label">HP</span>
+                        <span class="stat-value" id="stat-hp">100</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Attack</span>
+                        <span class="stat-value" id="stat-attack">10</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Defense</span>
+                        <span class="stat-value" id="stat-defense">5</span>
+                    </div>
+                </div>
+                <div class="lobby-buttons">
+                    <button class="btn btn-primary" id="btn-enter-dungeon">ENTER DUNGEON</button>
+                    <button class="btn btn-back" id="btn-back-lobby">BACK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Equipment Screen -->
+        <div id="equipment-screen" class="screen">
+            <div class="equipment-content">
+                <h2>Equipment</h2>
+                <div class="equipment-grid">
+                    <div class="equip-slot" id="slot-weapon">
+                        <span class="slot-label">Weapon</span>
+                        <span class="slot-item">Fists</span>
+                    </div>
+                    <div class="equip-slot" id="slot-armor">
+                        <span class="slot-label">Armor</span>
+                        <span class="slot-item">Cloth</span>
+                    </div>
+                    <div class="equip-slot" id="slot-shield">
+                        <span class="slot-label">Shield</span>
+                        <span class="slot-item">None</span>
+                    </div>
+                </div>
+                <button class="btn btn-back" id="btn-back-equipment">BACK</button>
+            </div>
+        </div>
+
+        <!-- Stats Screen -->
+        <div id="stats-screen" class="screen">
+            <div class="stats-content">
+                <h2>Your Stats</h2>
+                <div class="stats-list">
+                    <div class="stat-item">
+                        <span>Kills</span>
+                        <span id="total-kills">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Wins</span>
+                        <span id="total-wins">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Dungeons Completed</span>
+                        <span id="total-dungeons">0</span>
+                    </div>
+                </div>
+                <button class="btn btn-back" id="btn-back-stats">BACK</button>
+            </div>
+        </div>
+
+        <!-- Game HUD -->
+        <div id="game-hud" class="screen hidden">
+            <div class="hud-top-left">
+                <div class="hp-bar">
+                    <div class="hp-fill" id="hp-fill"></div>
+                    <span class="hp-text" id="hp-text">100/100</span>
+                </div>
+            </div>
+            <div class="hud-top-right">
+                <div class="dungeon-info">
+                    <span id="dungeon-name">Dark Cavern</span>
+                </div>
+            </div>
+            <div class="hud-bottom">
+                <div class="inventory-slots" id="inventory-slots">
+                    <div class="inv-slot" data-slot="0"></div>
+                    <div class="inv-slot" data-slot="1"></div>
+                    <div class="inv-slot" data-slot="2"></div>
+                    <div class="inv-slot" data-slot="3"></div>
+                    <div class="inv-slot" data-slot="4"></div>
+                </div>
+            </div>
+            <div class="controls-hint">
+                <span>WASD: Move | Mouse: Look | Click: Attack | E: Interact | I: Inventory</span>
+            </div>
+        </div>
+
+        <!-- Inventory Modal -->
+        <div id="inventory-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Inventory</h3>
+                    <button class="modal-close" id="close-inventory">&times;</button>
+                </div>
+                <div class="inventory-grid" id="inventory-grid"></div>
+                <div class="inventory-stats">
+                    <div>HP: <span id="inv-hp">100</span></div>
+                    <div>Attack: <span id="inv-attack">10</span></div>
+                    <div>Defense: <span id="inv-defense">5</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Death Screen -->
+        <div id="death-screen" class="screen hidden">
+            <div class="death-content">
+                <h1 class="death-title">YOU DIED</h1>
+                <p class="death-message">The dungeon claims another soul...</p>
+                <button class="btn btn-primary" id="btn-respawn">RETURN TO MENU</button>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="screen hidden">
+            <div class="victory-content">
+                <h1 class="victory-title">VICTORY!</h1>
+                <p class="victory-message">You have conquered the dungeon!</p>
+                <div class="victory-stats">
+                    <p>Enemies Defeated: <span id="victory-kills">0</span></p>
+                    <p>Loot Collected: <span id="victory-loot">0</span></p>
+                </div>
+                <button class="btn btn-primary" id="btn-victory-menu">RETURN TO MENU</button>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="notification hidden">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
